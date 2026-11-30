@@ -22,3 +22,4 @@ keystore.properties
 
 # Pacote de entrega (APK gerado localmente)
 /entrega/*.apk
+/entrega/*.aab

@@ -71,6 +71,8 @@ gradlew assembleRelease
 
 O APK sai em `%USERPROFILE%\.todolist-build\_app\outputs\apk\release\app-release.apk`. Sem a chave, o release é gerado sem assinatura. Para uma chave nova, use *Build › Generate Signed App Bundle or APK* no Android Studio.
 
+Para o Google Play, gere o App Bundle com `gradlew bundleRelease` (sai em `%USERPROFILE%\.todolist-build\_app\outputs\bundle\release\app-release.aab`). Textos da loja, respostas dos formulários e passo a passo em [`docs/play/GOOGLE_PLAY.md`](docs/play/GOOGLE_PLAY.md).
+
 ## Arquitetura e tecnologias
 
 **MVVM + Repository** em camadas: `ui` (telas Compose e ViewModels), `domain` (modelos e regras, como urgência e lembretes) e `data` (Room, DataStore, rede e repositórios).

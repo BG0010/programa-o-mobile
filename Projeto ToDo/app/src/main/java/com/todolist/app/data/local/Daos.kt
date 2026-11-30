@@ -23,6 +23,10 @@ interface UserDao {
 
     @Query("UPDATE users SET name = :name WHERE id = :id")
     suspend fun updateName(id: Long, name: String)
+
+    /** Categorias, tarefas e subtarefas do usuário saem junto (ForeignKey CASCADE). */
+    @Query("DELETE FROM users WHERE id = :id")
+    suspend fun delete(id: Long)
 }
 
 @Dao

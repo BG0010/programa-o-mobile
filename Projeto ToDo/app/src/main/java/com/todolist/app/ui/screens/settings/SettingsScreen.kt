@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.Category
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Flag
+import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material3.AlertDialog
@@ -103,6 +104,8 @@ class SettingsViewModel(
     ) { authRepository.updateName(name) }
 
     fun logout() = launchSafely("Não foi possível sair da conta.") { authRepository.logout() }
+
+    fun deleteAccount() = launchSafely("Não foi possível excluir a conta.") { authRepository.deleteAccount() }
 }
 
 @Composable
@@ -114,6 +117,7 @@ fun SettingsScreen(user: User, onOpenCategories: () -> Unit) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     var editingName by rememberSaveable { mutableStateOf(false) }
     var confirmLogout by rememberSaveable { mutableStateOf(false) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     CollectMessages(viewModel)
 
     val context = LocalContext.current
@@ -150,6 +154,18 @@ fun SettingsScreen(user: User, onOpenCategories: () -> Unit) {
                 viewModel.logout()
             },
             onDismiss = { confirmLogout = false },
+        )
+    }
+    if (confirmDelete) {
+        ConfirmDialog(
+            title = "Excluir conta?",
+            message = "Sua conta, tarefas, subtarefas, categorias e lembretes serão apagados deste aparelho. Essa ação não pode ser desfeita.",
+            confirmText = "Excluir",
+            onConfirm = {
+                confirmDelete = false
+                viewModel.deleteAccount()
+            },
+            onDismiss = { confirmDelete = false },
         )
     }
 
@@ -193,6 +209,12 @@ fun SettingsScreen(user: User, onOpenCategories: () -> Unit) {
                     Icons.AutoMirrored.Outlined.Logout, MaterialTheme.colorScheme.error,
                     "Sair da conta", "Voltar para a tela de login",
                     onClick = { confirmLogout = true },
+                )
+                RowDivider()
+                NavRow(
+                    Icons.Outlined.DeleteForever, MaterialTheme.colorScheme.error,
+                    "Excluir conta", "Apagar a conta e todos os dados dela",
+                    onClick = { confirmDelete = true },
                 )
             }
 

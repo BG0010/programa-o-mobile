@@ -214,3 +214,4 @@ Se o build falhar em outra máquina por versão, usar como alternativa as versõ
 | 15/11/2026 | Push das Etapas 0–5 para o GitHub. D21. Testes da Etapa 5 no emulador (passos 1, 2, 3 e 5 aprovados; 4, 6 e 7 pendentes). |
 | 16/11/2026 | Testes 4, 6 e 7 da Etapa 5 aprovados no emulador (notificação, tarefa concluída, sair da conta). Etapa 5 encerrada. |
 | 16/11/2026 | Etapa 7: D22–D24, ícone, assinatura do release, correção do DNS travado, plural na acessibilidade, testes finais no APK assinado, README e capturas. |
+| 30/11/2026 | Preparação para o Google Play: applicationId `br.com.todolist.app`, opção "Excluir conta" em Ajustes, AAB assinado, política de privacidade e página de exclusão (GitHub Pages), gráfico de destaque e capturas 1080×1920, guia `docs/play/GOOGLE_PLAY.md`. |

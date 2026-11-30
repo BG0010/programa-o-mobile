@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.todolist.app"
+        applicationId = "br.com.todolist.app"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

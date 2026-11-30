@@ -83,6 +83,16 @@ class AuthRepository(
 
     suspend fun logout() = settings.setSession(null)
 
+    /**
+     * Exclui a conta logada e todos os dados dela. A sessão é encerrada antes, então a tela
+     * volta ao login e o ReminderScheduler cancela os lembretes pendentes.
+     */
+    suspend fun deleteAccount() {
+        val id = settings.sessionUserId.first() ?: return
+        settings.setSession(null)
+        userDao.delete(id)
+    }
+
     suspend fun updateName(name: String) {
         val id = settings.sessionUserId.first() ?: return
         userDao.updateName(id, name.trim())
