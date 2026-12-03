@@ -23,3 +23,6 @@ keystore.properties
 # Pacote de entrega (APK gerado localmente)
 /entrega/*.apk
 /entrega/*.aab
+
+# Guia de estudo pessoal (não versionar)
+GUIA_PROVA_CODIGO.md
