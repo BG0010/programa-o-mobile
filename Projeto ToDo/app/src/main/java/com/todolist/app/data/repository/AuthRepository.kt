@@ -39,29 +39,45 @@ class AuthRepository(
         if (id == null) flowOf(null) else userDao.observe(id).map { it?.toDomain() }
     }
 
-    suspend fun register(name: String, email: String, password: String): AuthResult {
-        val normalized = AuthValidator.normalizeEmail(email)
-        return try {
-            val user = withContext(Dispatchers.Default) { PasswordHasher.hash(password) }.let { hashed ->
-                db.withTransaction {
-                    val entity = UserEntity(
-                        name = name.trim(),
-                        email = normalized,
-                        passwordHash = hashed.hash,
-                        salt = hashed.salt,
-                        createdAt = System.currentTimeMillis(),
-                    )
-                    val id = userDao.insert(entity)
-                    db.categoryDao().insertAll(DefaultCategories.map { (n, c) -> CategoryEntity(userId = id, name = n, colorArgb = c) })
-                    entity.copy(id = id)
-                }
-            }
-            settings.setSession(user.id)
-            AuthResult.Success(user.toDomain())
+    suspend fun register(name: String, email: String, password: String): AuthResult = try {
+        val user = createUser(name, email, password)
+        settings.setSession(user.id)
+        AuthResult.Success(user.toDomain())
+    } catch (_: SQLiteConstraintException) {
+        AuthResult.Error("Já existe uma conta com este e-mail.")
+    } catch (_: Exception) {
+        AuthResult.Error("Não foi possível criar a conta. Tente novamente.")
+    }
+
+    /**
+     * Garante a conta de demonstração usada pela revisão do Google Play (os revisores não podem
+     * criar contas). É local como as outras: se for excluída, volta na próxima abertura do app.
+     */
+    suspend fun ensureDemoAccount() {
+        if (userDao.findByEmail(DEMO_EMAIL) != null) return
+        try {
+            createUser(DEMO_NAME, DEMO_EMAIL, DEMO_PASSWORD)
         } catch (_: SQLiteConstraintException) {
-            AuthResult.Error("Já existe uma conta com este e-mail.")
-        } catch (_: Exception) {
-            AuthResult.Error("Não foi possível criar a conta. Tente novamente.")
+            // Criada ao mesmo tempo por outro caminho: nada a fazer.
+        }
+    }
+
+    /** Cria o usuário com as categorias padrão. Lança SQLiteConstraintException se o e-mail existir. */
+    private suspend fun createUser(name: String, email: String, password: String): UserEntity {
+        val normalized = AuthValidator.normalizeEmail(email)
+        return withContext(Dispatchers.Default) { PasswordHasher.hash(password) }.let { hashed ->
+            db.withTransaction {
+                val entity = UserEntity(
+                    name = name.trim(),
+                    email = normalized,
+                    passwordHash = hashed.hash,
+                    salt = hashed.salt,
+                    createdAt = System.currentTimeMillis(),
+                )
+                val id = userDao.insert(entity)
+                db.categoryDao().insertAll(DefaultCategories.map { (n, c) -> CategoryEntity(userId = id, name = n, colorArgb = c) })
+                entity.copy(id = id)
+            }
         }
     }
 
@@ -101,6 +117,11 @@ class AuthRepository(
     private fun UserEntity.toDomain() = User(id, name, email)
 
     companion object {
+        /** Conta de demonstração (informada no Console do Google Play › Acesso ao app). */
+        const val DEMO_NAME = "Demo"
+        const val DEMO_EMAIL = "demo@todolist.app"
+        const val DEMO_PASSWORD = "Demo1234"
+
         /** Categorias criadas automaticamente para cada nova conta (as mesmas do protótipo). */
         val DefaultCategories = listOf(
             "Estudos" to 0xFF7C5CE0,

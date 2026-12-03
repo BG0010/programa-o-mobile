@@ -12,7 +12,7 @@
 | Exclusão de conta | https://bg0010.github.io/programa-o-mobile/todolist/excluir-conta.html |
 
 - **ID do pacote:** `br.com.todolist.app` (permanente depois do primeiro envio).
-- **Versão:** `versionCode 1` / `versionName 1.0`. Cada novo envio precisa de `versionCode` maior.
+- **Versão:** `versionCode 2` / `versionName 1.0` (o 1 foi usado no primeiro upload). Cada novo envio precisa de `versionCode` maior.
 - **Assinatura:** a chave em `%USERPROFILE%\.todolist-keys\` é a **chave de upload**. O Google gera e guarda a chave de assinatura do app (Play App Signing). Não perca a chave de upload nem a senha.
 
 ## Ficha da loja
@@ -48,9 +48,10 @@ Projeto acadêmico da disciplina de Programação Mobile do UNASP-SP (2026/2).
 
 | Formulário | Resposta |
 |---|---|
-| Política de privacidade | URL acima |
-| Acesso ao app | "Todas as funcionalidades estão disponíveis sem acesso especial" (a conta é criada no próprio app, sem servidor). Se pedirem credenciais, explicar que qualquer revisor cria uma conta local na primeira tela. |
+| Política de privacidade | URL acima. As páginas são servidas pelo GitHub Pages (Settings › Pages › branch `main`, pasta `/docs`); com o Pages desligado o Console acusa "Página não encontrada". |
+| Acesso ao app | "Funcionalidades restritas" → detalhes de login: nome `Demo account`, usuário `demo@todolist.app`, senha `Demo1234`. A conta é criada automaticamente pelo app em todo aparelho (`AuthRepository.ensureDemoAccount`), porque os revisores não podem criar contas. |
 | Anúncios | Não contém anúncios |
+| ID de publicidade | **Não** usa (o manifesto final não tem `com.google.android.gms.permission.AD_ID`). Obrigatório responder para apps que segmentam o Android 13+. |
 | Classificação de conteúdo | Questionário IARC, categoria "Utilitário, produtividade, comunicação…"; responder **Não** para violência, sexo, drogas, apostas, interação entre usuários e compartilhamento de localização → classificação Livre |
 | Público-alvo | 13 anos ou mais (13–15, 16–17, 18+). Não marcar menores de 13 para evitar as regras de Famílias. |
 | Apps de notícias | Não |

@@ -14,6 +14,7 @@ import com.todolist.app.notifications.ReminderScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /** Container simples de dependências (injeção manual), criado uma vez por processo. */
 class AppContainer(context: Context) {
@@ -37,5 +38,6 @@ class TodoListApplication : Application() {
         container = AppContainer(this)
         ReminderNotifications.createChannel(this)
         container.reminderScheduler.start(appScope)
+        appScope.launch { runCatching { container.authRepository.ensureDemoAccount() } }
     }
 }
